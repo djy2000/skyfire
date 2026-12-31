@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en-GB">
+<head><meta charset="utf-8">
+<title>SKYFIRE • GLASGOW OVERDRIVE • 7.7.0 • THE TWELVE DAYS OF CARNAGE</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030912">
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#03070c;color:#fff}
+body{display:grid;place-items:center;overscroll-behavior:none;font:700 22px Barlow,sans-serif}
+canvas{display:block;width:min(100vw,177.77778vh);width:min(100vw,177.77778dvh);aspect-ratio:16/9;outline:none}
+#load{position:fixed;left:0;right:0;top:46%;text-align:center;letter-spacing:5px;color:#ffcc83}aside{display:none}
+@media (orientation:portrait){aside{display:block;position:fixed;bottom:15%;font:700 18px Barlow,sans-serif}}
+#load:not([hidden]){display:grid;place-content:center;justify-items:center;gap:22px;background:#030912ec;inset:0;z-index:3;font:700 clamp(15px,3vw,29px) system-ui;letter-spacing:.08em}
+progress{width:min(76vw,490px);height:12px;accent-color:#ffbb55}
+#load button{padding:10px 24px;border:0;background:#ffbb55;color:#051329;font-weight:bold}
+</style></head>
+<body>
+<canvas id="field" tabindex="0" width="1440" height="810" aria-label="Skyfire Glasgow Overdrive. Enter to launch. Arrows to fly, hold Z to fire, Q and E to change weapons. Space for presents, Shift to evade and X for a shockwave. R for Radio Glasgow. H for controls."></canvas>
+<input type="file" id="anthemFile" hidden accept="audio/*,.flac,.mp3,.ogg,.m4a,.wav,.opus,.aac">
+<input type="file" id="files" hidden multiple accept="audio/*,.mp3,.flac,.m4a,.wav,.ogg,.opus,.aac">
+<input type="file" id="folder" hidden multiple webkitdirectory>
+<div id="load"><span>SKYFIRE • LOADING</span><progress max="1"></progress><button hidden>Retry</button></div>
+<aside>Rotate for widescreen flight</aside>
+<script src="assets/c475f1a8f64944477975b52a.js"></script>
+<!-- Artwork credits and font licences
+# Skyfire 7.2.1 photographic references
+
+All flight artwork is a winter reinterpretation. The game changes angles, scale, lighting, signs, weather and spacing for play. Aerial views extrapolate from the available photographs. The precinct combines different dates. The zoo reference documents its sign. The rest of the entrance is imagined. The time-travel setting and the George Square damage are fictional.
+
+## Main Street, Torrance
+
+The 92 Main Street stop follows the building in the supplied street view. The seven blocks are arranged for the game and do not follow a surveyed route.
+
+The Village Inn and war memorial use Caingram’s DSCN2453.JPG, https://www.caingram.info/Scotland/Pic_htm/torrance_lennox.htm. The Rambler uses Richard Sutcliffe’s Rambler bar and restaurant, https://www.geograph.org.uk/photo/7115878 (CC BY-SA 2.0).
+
+The headings below are artwork filenames. Geograph adaptations are shared under CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/. Each source photograph retains its own terms. The sources listed here are credited for visual reference. Selected photos are now included in the 7.4 comparison album. See PHOTOS.md for the list.
+
+### map6.webp
+
+- A Last Look at Cumbernauld – brutalism101 (https://brutalism101.wordpress.com/2022/04/18/a-last-look-at-cumbernauld/)
+- Geoffrey Copcutt: Cumbernauld Town Centre - #SOSBRUTALISM (https://www.sosbrutalism.org/cms/15889277)
+- Cumbernauld town centre from the air © Thomas Nugent cc-by-sa/2.0 :: Geograph Britain and Ireland (https://www.geograph.org.uk/photo/4998258)
+- Announcing 'Modernist Scotland': A Landmark Publication Celebrating Sc (https://the-modernist.org/blogs/the-modernist-society-chapters/modernist-scotland)
+
+### map21.webp
+
+- Cumbernauld – NorthLan Museums (https://www.northlanmuseums.co.uk/album/cumbernauld/)
+- Cumbernauld Town Centre Listing, Demolition - design (https://www.glasgowarchitecture.co.uk/cumbernauld-town-centre)
+
+### night6.webp
+
+- A Last Look at Cumbernauld – brutalism101 (https://brutalism101.wordpress.com/2022/04/18/a-last-look-at-cumbernauld/)
+- Geoffrey Copcutt: Cumbernauld Town Centre - #SOSBRUTALISM (https://www.sosbrutalism.org/cms/15889277)
+- Announcing 'Modernist Scotland': A Landmark Publication Celebrating Sc (https://the-modernist.org/blogs/the-modernist-society-chapters/modernist-scotland)
+
+### night21.webp
+
+- Cumbernauld – NorthLan Museums (https://www.northlanmuseums.co.uk/album/cumbernauld/)
+- Cumbernauld Town Centre Listing, Demolition - design (https://www.glasgowarchitecture.co.uk/cumbernauld-town-centre)
+- Council takeover sounds the death knell for Cumbernauld megastructure - March 2022 - News - Urban Realm (https://www.urbanrealm.com/news/2022/03/11/council-takeover-sounds-the-death-knell-for-cumbernauld-megastructure/)
+
+### night0.webp
+
+- How To Visit Glasgow Necropolis - Complete 2026 Guide! (https://thirdeyetraveller.com/how-to-visit-glasgow-necropolis/)
+- Where was Frankenstein Filmed: All Filming Locations for Netflix’s monster movie (https://www.timeout.com/news/frankenstein-inside-the-filming-locations-behind-guillermo-del-toros-new-monster-movie-110725)
+- Photographs of the Necropolis Victorian Cemetery in Glasgow (https://www.caingram.com/Scotland/Pic_htm/necropolis.htm)
+
+### map1.webp
+
+- Clyde Tunnel 'could close' as workers vote to strike for better pay - Yahoo News UK (https://uk.news.yahoo.com/clyde-tunnel-could-close-workers-170050542.html)
+- Glasgow Clyde Tunnel closed in both directions due to 'ongoing incident' - Yahoo News UK (https://uk.news.yahoo.com/glasgow-clyde-tunnel-closed-both-153638634.html)
+- Sanierung des Clyde-Tunnels, Glasgow, GB | Ancon (CH) (https://www.ancon.ch/projekte/bahnsektor-und-tunnelbau/sanierung-des-clyde-tunnels-glasgow-gb)
+
+### night2.webp
+
+- Tennent's Brewery, Glasgow (https://travelcurious.com/united-kingdom/glasgow/attractions/tennents-brewery-A88W93)
+- D8 Studio. Our work with Tennent's (https://d8.studio/projects/wellpark-brewery/)
+- Do Androids Dream of Electric Pints? — On AI Art in the Beer Industry — Pellicle (https://www.pelliclemag.com/home/2024/5/28/do-androids-dream-of-electric-pints-on-ai-art-in-the-beer-industry)
+
+### map3.webp
+
+- Business support (https://www.visitglasgow.org.uk/businesses/business-support/)
+- This 270-Year-Old Building Has a High-Tech Secret (https://www.theb1m.com/video/pollok-park-scotland-net-zero-digital-twin)
+- Pollok House | Day Out With The Kids (https://www.dayoutwiththekids.co.uk/attractions/pollok-house-ypd2rvqv)
+
+### night4.webp
+
+- Hire Silverburn Shopping Centre for Activations and Events (https://locationlive.com/uk/location/silverburn-shopping-centre)
+- Directions To Silverburn at Jacob Lutz blog (https://storage.googleapis.com/dnconuoipmitze/directions-to-silverburn.html)
+- News | Haribo strikes sweet deal to open first Scottish store at Glasgow's Silverburn (https://www.costar.com/article/200674758/haribo-strikes-sweet-deal-to-open-first-scottish-store-at-glasgows-silverburn)
+
+### map7.webp
+
+- Off to Barra for an Avgeek Beach Day | Flightradar24 Blog (https://www.flightradar24.com/blog/flight-tracking-news/special-event/off-to-barra-for-an-avgeek-beach-day/)
+- Glasgow Airport Reports Largest Ever Annual Increase in Passenger Numbers - Glasgowist (https://www.glasgowist.com/glasgow-airport-reports-largest-ever-annual-increase-in-passenger-numbers/)
+- Glasgow Airport Fast-Track (https://airport.online/glasgow-airport/en/fast-track)
+
+### night8.webp
+
+- M&D's Scotland's Theme Park - Scotland’s Best - TouchScreenTravels (https://www.touchscreentravels.com/apps/scotlands-best/7138/m-ds-scotlands-theme-park)
+- M&Ds amusement park, Strathclyde Park © Mike Pennington :: Geograph Britain and Ireland (https://www.geograph.org.uk/photo/3512303)
+- M&Ds amusement park © Mike Pennington :: Geograph Britain and Ireland (https://www.geograph.org.uk/photo/3512319)
+
+### map10.webp
+
+- The Kelpies, Falkirk Aerial Stock Photos - 12 Photos | Axiom Images (https://www.axiomimages.com/aerial-stock-photos/locations/the-kelpies)
+- The Kelpies in Scotland: How to Visit, Tips, Attractions, and More (https://travelness.com/the-kelpies)
+
+### map14.webp
+
+- Summit, Ben Nevis (https://www.gettyimages.com/)
+- Climbing Ben Nevis | Expert guide to Britain’s highest mountain (https://www.livefortheoutdoors.com/routes/hiking/ben-nevis-guide/)
+- Summit Cairn on Ben Nevis (https://www.knowledge.me.uk/photos/scotland/ben_nevis_cairns.html)
+
+### night5.webp
+
+- Looking back at Glasgow Zoo's Freda the elephant who escaped her enclosure and released a camel - Yahoo News UK (https://uk.news.yahoo.com/looking-back-glasgow-zoos-freda-201242371.html)
+
+### night11.webp
+
+- (https://en.wikipedia.org/wiki/Glasgow_City_Council)
+- Glasgow Architecture: Historic and Modern Landmarks | Fraser Suites Glasgow (https://www.frasershospitality.com/en/united-kingdom/glasgow/fraser-suites-glasgow/city-guide/glasgow-architecture/)
+- City Chamber Glasgow, George Square, Scotland (https://www.gettyimages.com/)
+
+### night12.webp
+
+- Hielanman's Umbrella | Explore & Improve Urban Spaces Today — Dress for the Weather (https://www.dressfortheweather.co.uk/hielanmans)
+
+### night13.webp
+
+- Centre d'accueil des visiteurs de Glencoe, Glencoe - Réservez des tickets pour votre visite | GetYourGuide (https://www.getyourguide.com/fr-fr/centre-d-accueil-des-visiteurs-de-glencoe-l138701/)
+- Majestic moody landscape image of Three Sisters in Glencoe in Scottish Highlands on a wet Winter day wit high water running down mountains (https://www.gettyimages.com/)
+- The Lost Valley in Scotland. (https://www.gettyimages.com/)
+
+### night15.webp
+
+- Things to do in the Scottish Highlands | Hoseasons Blog (https://www.hoseasons.co.uk/blog/things-to-do-scottish-highlands)
+- People walking on a bridge in front of a castle photo – Free Scottish highlands Image on Unsplash (https://unsplash.com/photos/people-walking-on-a-bridge-in-front-of-a-castle-zva64VY-XUA)
+- Eilean Donan Castle, Scottish Highlands - Book Tickets & Tours | GetYourGuide (https://www.getyourguide.com/eilean-donan-castle-l36443/)
+
+### night16.webp
+
+- Dunnottar medieval castle located on the east coast of Scotland (https://www.gettyimages.com/)
+- Dunnottar Castle, Stonehaven, Scotland nov 2023 - Photos by Drone - Grey Arrows Drone Club UK (https://greyarro.ws/t/dunnottar-castle-stonehaven-scotland-nov-2023/70164)
+
+### night17.webp
+
+- Schottland Kreuzfahrt mit AIDA ▷ Highlights & Tipps (https://aida.de/willkommen/aida-stories/schottland-kreuzfahrten)
+- West Highlands Lochs and Castles Day Tour from Edinburgh | VisitScotland (https://www.visitscotland.com/info/tours/west-highlands-lochs-and-castles-day-tour-from-edinburgh-83022909)
+
+### night18.webp
+
+- Urquhart Castle | Discover and Visit Today — The Jacobite Trail (https://www.jacobitetrail.co.uk/castle-urquhart)
+- Voyage Harry Potter Ecosse : Magie dans les Highlands...abracadabra ! - Nomade Aventure (https://www.nomade-aventure.com/voyage-famille/ecosse/voyage-harry-potter-ecosse/eco07l)
+- Skotsko - Ostrov Skye + Highlands S Turistikou - Pohodové cestování (https://www.pohodovecestovani.cz/zajezdy/britanie/skotsko-highlands-s-turistikou-592995/)
+
+### night19.webp
+
+- Edinburgh Castle and Royal Mile Guided Tour and Entry Ticket (https://staybook.in/activities/edinburgh-castle-walking-fast-track)
+- Escócia tem ponto turístico mais lotado da Europa; veja lista (https://www.uol.com.br/nossa/noticias/redacao/2023/08/07/escocia-tem-ponto-turistico-mais-lotado-da-europa-veja-locais-de-perrengue.htm)
+- Edinburgh on a budget - Lonely Planet (https://www.lonelyplanet.com/articles/edinburgh-on-a-budget)
+
+### wheatsheaf.webp
+
+- Wheatsheaf Inn, Torrance © Richard Sutcliffe cc-by-sa/2.0 :: Geograph Britain and Ireland (https://www.geograph.org.uk/photo/6918030)
+- HOME | wheatsheaf-inn (https://wheatsheafinntorra.wixsite.com/wheatsheaf-inn)
+
+### torranceInn.webp
+
+- Torrance Inn © Richard Sutcliffe cc-by-sa/2.0 :: Geograph Britain and Ireland (https://www.geograph.org.uk/photo/6918052)
+- Torrance Inn exterior, CAMRA, 2013 (https://camra.org.uk/pubs/torrance-inn-torrance-168867)
+
+### shops72.webp
+
+- Shops and cafe, Torrance © Richard Sutcliffe cc-by-sa/2.0 :: Geograph Britain and Ireland (https://www.geograph.org.uk/photo/6917990)
+
+### bakery72.webp
+
+- Gibson's Bakery © Richard Sutcliffe cc-by-sa/2.0 :: Geograph Britain and Ireland (https://www.geograph.org.uk/photo/6918036)
+
+### houses72.webp
+
+- User-supplied 92MainSt.webp, a Google Street View screenshot of Main Street in Torrance. This winter illustration follows the visible building, gardens, railings and retaining wall, with the street reframed for horizontal scrolling. The comparison album omits the browser toolbar and retains the Street View attribution.
+
+Copyright 2020 The DM Mono Project Authors (https://www.github.com/googlefonts/dm-mono)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
+</body></html>
+
